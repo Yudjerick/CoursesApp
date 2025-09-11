@@ -3,10 +3,11 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main_layout"
+    android:id="@+id/main"
     android:background="@color/dark"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
+
     <TextView
         android:id="@+id/rpndso7poega"
         android:textColor="#F2F2F3"
@@ -96,7 +97,6 @@
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:text="Вход">
-
     </androidx.appcompat.widget.AppCompatButton>
     <LinearLayout
         android:id="@+id/rbmy7ou0p9l"
@@ -136,15 +136,12 @@
         </LinearLayout>
     </LinearLayout>
     <ImageView
-        android:id="@+id/r11ev65lh2uv"
         android:layout_width="match_parent"
         app:layout_constraintTop_toTopOf="parent"
         android:layout_marginTop="502dp"
         android:layout_height="1dp"
-        android:layout_marginBottom="32dp"
         android:layout_marginHorizontal="16dp"
         android:background="@color/stroke"
-        android:scaleType="fitXY"
         />
     <LinearLayout
         android:id="@+id/r99tqof2g42o"
@@ -155,40 +152,24 @@
         android:layout_marginBottom="202dp"
         android:layout_marginHorizontal="16dp"
         android:orientation="horizontal">
-        <LinearLayout
-            android:id="@+id/rtlqrxyyrt4"
+        <ImageButton
+            android:id="@+id/vk_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:background="@drawable/cr30b2683ed"
-            android:layout_marginEnd="16dp"
-            android:orientation="vertical">
-            <com.google.android.material.imageview.ShapeableImageView
-                android:id="@+id/rw452uv5ah2r"
-                android:layout_width="50dp"
-                android:layout_height="40dp"
-                android:src="@mipmap/ic_launcher"
-                android:scaleType="fitXY"
-                />
-        </LinearLayout>
-        <LinearLayout
-            android:id="@+id/rcbfd1mx3dig"
+            android:background="@drawable/blue_rounded_button"
+            android:src="@drawable/vk_icon"
+            android:layout_marginEnd="16dp">
+        </ImageButton>
+        <ImageButton
+            android:id="@+id/ok_button"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:background="@drawable/cr30lr270f98509f95d00"
-            android:orientation="vertical">
-            <ImageView
-                android:id="@+id/rmhd1wkc3izk"
-                android:layout_width="15dp"
-                android:layout_height="25dp"
-                android:layout_marginVertical="7dp"
-                android:layout_marginHorizontal="17dp"
-                android:src="@mipmap/ic_launcher"
-                android:scaleType="fitXY"
-                />
-        </LinearLayout>
+            android:background="@drawable/orange_rounded_button"
+            android:src="@drawable/ok_icon">
+        </ImageButton>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
