@@ -50,7 +50,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/light_gray_rounded"
+            android:background="@drawable/bg_light_gray_rounded"
             android:paddingVertical="10dp"
             android:paddingLeft="16dp"
             android:paddingRight="32dp"
@@ -76,7 +76,7 @@
             android:layout_marginHorizontal="16dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/light_gray_rounded"
+            android:background="@drawable/bg_light_gray_rounded"
             android:paddingVertical="10dp"
             android:paddingLeft="16dp"
             android:paddingRight="32dp"
@@ -92,7 +92,7 @@
         android:gravity="center"
         android:layout_marginBottom="16dp"
         android:layout_marginHorizontal="16dp"
-        android:background="@drawable/green_rounded_button"
+        android:background="@drawable/bg_green_rounded_button"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:text="Вход">
@@ -156,8 +156,8 @@
             android:layout_height="40dp"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:background="@drawable/blue_rounded_button"
-            android:src="@drawable/vk_icon"
+            android:background="@drawable/bg_blue_rounded_button"
+            android:src="@drawable/ic_vk"
             android:layout_marginEnd="16dp">
         </ImageButton>
         <ImageButton
@@ -166,8 +166,8 @@
             android:layout_height="40dp"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:background="@drawable/orange_rounded_button"
-            android:src="@drawable/ok_icon">
+            android:background="@drawable/bg_orange_rounded_button"
+            android:src="@drawable/ic_ok">
         </ImageButton>
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
