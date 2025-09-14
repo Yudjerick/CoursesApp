@@ -3,20 +3,13 @@
     <item
         android:id="@+id/main_page"
         android:title="Главная"
-        android:visible="true"
-        android:enabled="true"
-        android:icon="@drawable/ic_house"
-        android:iconTint="@color/green"/>
+        android:icon="@drawable/ic_house"/>
     <item
         android:id="@+id/favourites"
-        android:visible="true"
-        android:enabled="true"
         android:title="Избранное"
         android:icon="@drawable/ic_bookmark"/>
     <item
         android:id="@+id/profile"
-        android:visible="true"
-        android:enabled="true"
         android:title="Профиль"
         android:icon="@drawable/ic_person"/>
 </menu>
