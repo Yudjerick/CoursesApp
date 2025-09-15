@@ -65,6 +65,7 @@
             android:src="@drawable/ic_arrow_down_up"/>
     </LinearLayout>
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/courses_list"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginTop="164dp"
