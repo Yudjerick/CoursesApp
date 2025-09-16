@@ -18,7 +18,7 @@ class FavouritesViewModel @Inject constructor(private val repository: CoursesRep
 
     fun loadFavouriteCourses(){
         viewModelScope.launch{
-            _courses.value = repository.getCoursesList().filter { it.hasLike }
+            _courses.value = repository.getFavouriteCourses()
         }
     }
 }
