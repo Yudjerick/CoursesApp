@@ -1,13 +1,15 @@
-package com.example.coursesapp.ui
+package com.example.coursesapp.ui.fragments
 
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.util.Patterns
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.example.coursesapp.databinding.FragmentLoginBinding
+import com.example.coursesapp.ui.BottomNavActivity
 
 class LoginFragment : Fragment() {
     private var _binding: FragmentLoginBinding? = null
@@ -29,6 +31,10 @@ class LoginFragment : Fragment() {
     }
 
     fun login(){
+        if(!Patterns.EMAIL_ADDRESS.matcher(binding.emailInput.text).matches())
+            return
+        if(binding.passwordInput.text.isNullOrEmpty())
+            return
         val intent = Intent(activity, BottomNavActivity::class.java)
         startActivity(intent)
     }

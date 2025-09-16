@@ -30,16 +30,9 @@ class BottomNavActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         val navView: BottomNavigationView = binding.navView
-
-        try {
-            val navHost = supportFragmentManager
-                .findFragmentById(R.id.nav_host_fragment_activity_bottom_nav) as NavHostFragment
-            val navController = navHost.navController
-            navView.setupWithNavController(navController)
-        }
-        catch (e:Exception){
-            Log.e("AAA", e.message!!)
-        }
-
+        val navHost = supportFragmentManager
+            .findFragmentById(R.id.nav_host_fragment_activity_bottom_nav) as NavHostFragment
+        val navController = navHost.navController
+        navView.setupWithNavController(navController)
     }
 }

@@ -3,11 +3,9 @@ package com.example.coursesapp.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.coursesapp.data.CoursesRepository
-import com.example.coursesapp.data.CoursesRepositoryImpl
 import com.example.coursesapp.data.entities.Course
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -22,5 +20,18 @@ class MainPageViewModel @Inject constructor(private val repository: CoursesRepos
         viewModelScope.launch{
             _courses.value = repository.getCoursesList()
         }
+    }
+
+    fun switchLike(position: Int){
+        val originallyHasLike = _courses.value[position].hasLike
+        val updatedCourse = _courses.value[position].copy(hasLike = !originallyHasLike)
+        _courses.value = _courses.value.mapIndexed{ index, value ->
+            if(index == position) updatedCourse
+            else value
+        }
+    }
+
+    fun sortCourses(){
+        _courses.value = courses.value.sortedByDescending { it.startDate }
     }
 }

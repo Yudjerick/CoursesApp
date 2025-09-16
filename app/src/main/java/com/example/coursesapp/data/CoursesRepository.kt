@@ -10,6 +10,7 @@ import javax.inject.Inject
 
 interface CoursesRepository{
     suspend fun getCoursesList(): List<Course>
+
 }
 
 class CoursesRepositoryImpl @Inject constructor() : CoursesRepository {
@@ -20,8 +21,6 @@ class CoursesRepositoryImpl @Inject constructor() : CoursesRepository {
             .build()
         val coursesService = retrofit.create(MockCoursesService::class.java)
         return coursesService.getCoursesList().await().courses
-        //return listOf(Course(1, "AAAAA", "uhuufhuhfuh", "111", "99",
-        //    Date(2000,1,1), false, Date(2000,1,1)))
     }
 
 }

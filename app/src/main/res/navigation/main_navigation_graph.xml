@@ -6,14 +6,14 @@
     app:startDestination="@+id/main_page">
     <fragment
         android:id="@+id/main_page"
-        android:name="com.example.coursesapp.ui.MainPageFragment"
+        android:name="com.example.coursesapp.ui.fragments.MainPageFragment"
         tools:layout="@layout/fragment_main_page" />
     <fragment
         android:id="@+id/favourites"
-        android:name="com.example.coursesapp.ui.FavouritesFragment"
+        android:name="com.example.coursesapp.ui.fragments.FavouritesFragment"
         tools:layout="@layout/fragment_favourites"/>
     <fragment
         android:id="@+id/profile"
-        android:name="com.example.coursesapp.ui.ProfileFragment"
+        android:name="com.example.coursesapp.ui.fragments.ProfileFragment"
         tools:layout="@layout/fragment_profile"/>
 </navigation>
