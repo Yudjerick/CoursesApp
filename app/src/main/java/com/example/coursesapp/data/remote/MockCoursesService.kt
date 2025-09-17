@@ -1,6 +1,5 @@
-package com.example.coursesapp.data
+package com.example.coursesapp.data.remote
 
-import com.example.coursesapp.data.entities.Course
 import com.example.coursesapp.data.entities.CoursesResponse
 import retrofit2.Call
 import retrofit2.http.GET

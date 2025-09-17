@@ -9,11 +9,11 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.coursesapp.databinding.FragmentFavouritesBinding
-import com.example.coursesapp.ui.adapters.CoursesAdapter
+import com.example.coursesapp.ui.adapters.courseAdapterDelegate
 import com.example.coursesapp.viewmodel.FavouritesViewModel
+import com.hannesdorfmann.adapterdelegates4.ListDelegationAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class FavouritesFragment : Fragment() {
@@ -33,12 +33,17 @@ class FavouritesFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.coursesList.layoutManager = LinearLayoutManager(context)
-        val adapter = CoursesAdapter({ position -> })
+        val adapter = ListDelegationAdapter<List<Any>>(
+            courseAdapterDelegate { pos -> _viewModel.switchLike(pos) }
+        )
         binding.coursesList.adapter = adapter
 
         lifecycleScope.launch {
             _viewModel.loadFavouriteCourses()
-            _viewModel.courses.collect{ value -> adapter.submitList(value)}
+            _viewModel.courses.collect{
+                value -> adapter.items = value
+                adapter.notifyDataSetChanged()
+            }
         }
     }
 }

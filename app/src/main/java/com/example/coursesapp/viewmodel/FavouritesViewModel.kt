@@ -18,7 +18,19 @@ class FavouritesViewModel @Inject constructor(private val repository: CoursesRep
 
     fun loadFavouriteCourses(){
         viewModelScope.launch{
-            _courses.value = repository.getFavouriteCourses()
+            _courses.value = repository.getCourses().filter { it.hasLike }
         }
+    }
+
+    fun switchLike(position: Int){
+        val originallyHasLike = _courses.value[position].hasLike
+        val updatedCourse = _courses.value[position].copy(hasLike = !originallyHasLike)
+        viewModelScope.launch {
+            repository.saveCoursesLocal(updatedCourse)
+        }
+        _courses.value = _courses.value.mapIndexed{ index, value ->
+            if(index == position) updatedCourse
+            else value
+        }.filter { it.hasLike }
     }
 }

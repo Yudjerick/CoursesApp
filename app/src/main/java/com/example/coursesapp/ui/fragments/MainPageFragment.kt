@@ -7,10 +7,14 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.coursesapp.data.entities.Course
 import com.example.coursesapp.databinding.FragmentMainPageBinding
-import com.example.coursesapp.ui.adapters.CoursesAdapter
+import com.example.coursesapp.ui.adapters.courseAdapterDelegate
 import com.example.coursesapp.viewmodel.MainPageViewModel
+import com.hannesdorfmann.adapterdelegates4.AsyncListDifferDelegationAdapter
+import com.hannesdorfmann.adapterdelegates4.ListDelegationAdapter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -32,12 +36,19 @@ class MainPageFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.coursesList.layoutManager = LinearLayoutManager(context)
-        val adapter = CoursesAdapter(onBookmarkClick = {pos -> _viewModel.switchLike(pos)})
+        //val adapter = CoursesAdapter(onBookmarkClick = {pos -> _viewModel.switchLike(pos)})
+
+        val adapter = ListDelegationAdapter<List<Any>>(
+            courseAdapterDelegate { pos -> _viewModel.switchLike(pos) }
+        )
         binding.coursesList.adapter = adapter
 
         lifecycleScope.launch {
             _viewModel.loadCourses()
-            _viewModel.courses.collect{ value -> adapter.submitList(value)}
+            _viewModel.courses.collect{
+                value -> adapter.setItems(value)
+                adapter.notifyDataSetChanged()
+            }
         }
 
         binding.dateSort.setOnClickListener({
